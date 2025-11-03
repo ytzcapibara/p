@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestros recuerdos</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Montserrat:wght@300;500;700&display=swap');
+
+  html, body {
+    margin:0;
+    padding:0;
+    height:100%;
+    font-family:'Montserrat', sans-serif;
+    overflow:hidden;
+    background: linear-gradient(160deg,#ffd7e6,#d7f0ff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+  }
+
+  /* Corazones flotando */
+  .heart {
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:red;
+    transform:translate(-50%, -50%) rotate(45deg);
+    animation: float 6s linear infinite;
+    opacity:0.7;
+  }
+  .heart::before,
+  .heart::after {
+    content:'';
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:red;
+    border-radius:50%;
+  }
+  .heart::before { top:-10px; left:0; }
+  .heart::after { left:10px; top:0; }
+  @keyframes float {
+    0% { transform:translateY(100vh) rotate(45deg); opacity:0.7; }
+    100% { transform:translateY(-20vh) rotate(45deg); opacity:0; }
+  }
+
+  /* Frase inicial */
+  .welcome {
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    font-family:'Dancing Script', cursive;
+    font-size:40px;
+    color:#6b2233;
+    text-align:center;
+    z-index:10;
+    animation: fadeOut 1s ease 3s forwards;
+  }
+  .welcome span {
+    font-size:60px;
+    color:#ff4b6e;
+    margin-top:10px;
+  }
+  @keyframes fadeOut {
+    to { opacity:0; visibility:hidden; }
+  }
+
+  /* Contenedor de botones */
+  .container {
+    width:90%;
+    max-width:400px;
+    height:90%;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
